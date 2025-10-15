@@ -1,0 +1,33 @@
+import os
+import asyncio
+import discord
+from discord.ext import commands
+from TikTokLive import TikTokLiveClient
+from TikTokLive.types.events import LiveEndEvent, LiveStartEvent
+
+# Discord token from environment variable
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
+
+# Discord IDs
+CHANNEL_ID = 1428148050974736496
+ROLE_ID = 1428148145442914434
+
+# TikTok usernames to track
+TIKTOK_USERS = ["corazonez", "chibiace0", "takawani"]
+
+# Discord setup
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+async def monitor_tiktok(username, channel):
+    client = TikTokLiveClient(unique_id=username)
+
+    @client.on("live_start")
+    async def on_live_start(event: LiveStartEvent):
+        await channel.send(f"<@&{ROLE_ID}> {username} just went LIVE on TikTok! 🔴")
+
+    @client.on("live_end")
+    async def on_live_end(event: LiveEndEvent):
+        awai
